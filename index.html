@@ -3,83 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4f46e5">
-<title>My AI Study</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"My AI Study","short_name":"AI Study","start_url":".","display":"standalone","background_color":"#f8fafc","theme_color":"#4f46e5"}'>
+<title>Yasi's HSC Study Pro</title>
 <style>
-:root { --p: #4f46e5; --bg: #f8fafc; --c: #fff; --t: #1e293b; }
-body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--t); margin: 0; padding: 16px 16px 80px; }
-.hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.hdr h1 { font-size: 1.4rem; margin: 0; color: var(--p); }
-.card { background: var(--c); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
-.bar { background: #e2e8f0; border-radius: 99px; height: 10px; overflow: hidden; margin: 8px 0; }
-.fill { background: var(--p); height: 100%; transition: width .2s; }
-input[type=range] { width: 100%; accent-color: var(--p); }
-button { background: var(--p); color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 600; width: 100%; margin-top: 8px; cursor: pointer; }
-button.sec { background: #e2e8f0; color: var(--t); }
-input[type=text], input[type=password], textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin-top: 6px; font-family: inherit; }
-.nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--c); display: flex; border-top: 1px solid #e2e8f0; padding: 8px 0; }
-.nav button { background: none; color: #64748b; margin: 0; font-size: .85rem; }
-.nav button.act { color: var(--p); font-weight: bold; }
-.tab { display: none; }
-.tab.act { display: block; }
-.ai { background: #eef2ff; padding: 12px; border-radius: 8px; margin-top: 12px; white-space: pre-wrap; font-size: .95rem; line-height: 1.5; }
-.del { background: #ef4444; width: auto; padding: 4px 10px; font-size: .8rem; float: right; margin: 0; }
+:root{--p:#6366f1;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--sub:#64748b;--bdr:#e2e8f0}
+body.dark{--bg:#0f172a;--c:#1e293b;--t:#f8fafc;--sub:#94a3b8;--bdr:#334155}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--t);margin:0;transition:.3s}
+.welcome{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
+.welcome h1{font-size:2rem;margin-bottom:10px}
+.welcome p{font-size:1.1rem;opacity:.92;max-width:340px;line-height:1.5;margin-bottom:30px}
+.welcome button{background:#fff;color:#4f46e5;border:none;padding:14px 36px;border-radius:30px;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.app{display:none;padding:16px 16px 85px;max-width:600px;margin:auto}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hdr h2{margin:0;font-size:1.25rem;color:var(--p)}
+.ibtn{background:var(--c);color:var(--t);border:1px solid var(--bdr);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.85rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.sbox{background:var(--c);padding:14px;border-radius:14px;border:1px solid var(--bdr);text-align:center}
+.sbox h3{margin:0;font-size:1.4rem;color:var(--p)}
+.sbox span{font-size:.8rem;color:var(--sub)}
+.card{background:var(--c);border-radius:14px;padding:15px;margin-bottom:12px;border:1px solid var(--bdr)}
+.row{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.bar{background:var(--bdr);height:8px;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.fill{background:linear-gradient(90deg,#6366f1,#8b5cf6);height:100%;transition:.3s}
+input[type=text],input[type=number],input[type=password],textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bdr);background:var(--bg);color:var(--t);margin-top:6px}
+.btn{background:var(--p);color:#fff;border:none;padding:10px;border-radius:10px;width:100%;font-weight:600;margin-top:8px;cursor:pointer}
+.titem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bdr);cursor:pointer}
+.titem input{width:18px;height:18px;accent-color:var(--p);flex-shrink:0}
+.titem.done span{text-decoration:line-through;color:var(--sub)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--c);border-top:1px solid var(--bdr);display:flex;padding:10px 0}
+.nav button{flex:1;background:none;border:none;color:var(--sub);font-weight:600;cursor:pointer}
+.nav button.act{color:var(--p)}
+.tab{display:none}.tab.act{display:block}
+.aires{background:var(--bg);padding:12px;border-radius:10px;margin-top:12px;white-space:pre-wrap;font-size:.92rem;line-height:1.5;border:1px solid var(--bdr)}
 </style>
 </head>
 <body>
-<div class="hdr"><h1 id="title">My AI Study</h1><span id="badge" style="background:#eef2ff;color:var(--p);padding:4px 10px;border-radius:20px;font-weight:bold;font-size:.9rem">0% Done</span></div>
-<div id="t-home" class="tab act">
-  <div class="card"><h3 style="margin-top:0">Add Subject</h3><input type="text" id="nsub" placeholder="e.g. Physics 1st Paper"><button onclick="addSub()">Add Subject</button></div>
-  <div id="list"></div>
+<div id="w-scr" class="welcome">
+  <h1>Hello Yasi! 👋</h1>
+  <p>How are you? Let's start studying with you today!</p>
+  <button onclick="startApp()">Let's Start →</button>
 </div>
-<div id="t-ai" class="tab">
-  <div class="card"><h3 style="margin-top:0">AI Tutor</h3><textarea id="aprompt" rows="3" placeholder="Ask AI about your study progress..."></textarea><button onclick="ask()">Ask AI</button><div id="ares" class="ai" style="display:none"></div></div>
-</div>
-<div id="t-set" class="tab">
-  <div class="card"><h3 style="margin-top:0">Settings</h3><input type="text" id="stitle" placeholder="App Name"><input type="password" id="sapi" placeholder="Paste AIzaSy... API Key"><button onclick="saveSet()">Save Settings</button></div>
-  <div class="card"><h3 style="margin-top:0;color:var(--p)">AI App Updater</h3><textarea id="dprompt" rows="3" placeholder="Describe new feature (e.g. Add dark mode)..."></textarea><button onclick="updApp()">Generate Code</button><div id="dout" style="display:none;margin-top:10px"><textarea id="ucode" rows="5" readonly></textarea><button class="sec" onclick="cpyCode()">Copy Code</button></div></div>
-</div>
-<div class="nav">
-  <button class="act" onclick="sw('home',this)">Progress</button>
-  <button onclick="sw('ai',this)">AI Tutor</button>
-  <button onclick="sw('set',this)">Settings</button>
+<div id="m-app" class="app">
+  <div class="hdr"><h2 id="a-title">📚 Yasi's HSC Pro</h2><button class="ibtn" onclick="togDark()" id="d-btn">🌙 Dark</button></div>
+  <div id="t-home" class="tab act">
+    <div id="v-subs">
+      <div class="stats"><div class="sbox"><h3 id="ov-p">0%</h3><span>Total Syllabus</span></div><div class="sbox"><h3 id="ov-h">0 hrs</h3><span>Today's Study</span></div></div>
+      <div id="sub-list"></div>
+    </div>
+    <div id="v-chaps" style="display:none">
+      <button class="ibtn" onclick="goSubs()" style="margin-bottom:12px">← All Subjects</button>
+      <div class="card"><h3 id="c-sub-name" style="margin:0 0 8px"></h3><label style="font-size:.82rem;color:var(--sub)">Today's Study Hours:</label><input type="number" step="0.5" id="c-hrs" onchange="updHrs(this.value)" placeholder="e.g. 1.5"></div>
+      <div id="chap-list"></div>
+      <div class="card"><h4 style="margin:0 0 6px">+ Add Custom Chapter</h4><div style="display:flex;gap:6px"><input type="text" id="new-chap" placeholder="Chapter name..." style="margin:0"><button class="btn" style="width:auto;margin:0;padding:0 16px" onclick="addChap()">Add</button></div></div>
+    </div>
+    <div id="v-tops" style="display:none">
+      <button class="ibtn" onclick="goChaps()" style="margin-bottom:12px">← Back to Chapters</button>
+      <div class="card">
+        <div class="row"><h3 id="t-chap-name" style="margin:0"></h3><span id="t-chap-p" style="font-weight:700;color:var(--p)">0%</span></div>
+        <div class="bar"><div id="t-chap-bar" class="fill" style="width:0%"></div></div>
+        <div id="top-list" style="margin-top:10px"></div>
+        <div style="display:flex;gap:6px;margin-top:12px"><input type="text" id="new-top" placeholder="Add topic / today's task..." style="margin:0"><button class="btn" style="width:auto;margin:0;padding:0 16px" onclick="addTop()">Add</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="t-ai" class="tab">
+    <div class="card"><h3 style="margin-top:0">🤖 AI Study Mentor</h3><textarea id="ai-q" rows="3" placeholder="Ask AI based on your progress..."></textarea><button class="btn" onclick="askAI()">Ask AI Tutor</button><div id="ai-out" class="aires" style="display:none"></div></div>
+  </div>
+  <div id="t-set" class="tab">
+    <div class="card"><h3 style="margin-top:0">⚙️ Settings</h3><input type="text" id="s-name" placeholder="App Title"><input type="password" id="s-key" placeholder="Paste Google AI Studio Key (AIzaSy...)"><button class="btn" onclick="saveSet()">Save Settings</button><button class="btn" style="background:#ef4444;margin-top:10px" onclick="resetSyl()">Reset Full Syllabus</button></div>
+    <div class="card"><h3 style="margin-top:0;color:var(--p)">🛠️ AI App Updater</h3><textarea id="dev-q" rows="3" placeholder="Describe new feature..."></textarea><button class="btn" onclick="genUpd()">Generate Code</button><div id="dev-box" style="display:none;margin-top:10px"><textarea id="n-code" rows="5" readonly></textarea><button class="btn" style="background:#475569" onclick="cpyCode()">Copy Code</button></div></div>
+  </div>
+  <div class="nav">
+    <button class="act" onclick="swTab('home',this)">📊 Subjects</button>
+    <button onclick="swTab('ai',this)">🤖 AI Tutor</button>
+    <button onclick="swTab('set',this)">⚙️ Settings</button>
+  </div>
 </div>
 <script>
-let subs = JSON.parse(localStorage.getItem('s_subs')) || [{name:'Physics 1st Paper',p:40},{name:'Biology 2nd Paper',p:65},{name:'ICT',p:80}];
-let title = localStorage.getItem('s_title') || 'My AI Study';
-let key = localStorage.getItem('g_key') || '';
-function init(){ document.getElementById('title').innerText=title; document.getElementById('stitle').value=title; document.getElementById('sapi').value=key; render(); }
-function render(){
-  let l=document.getElementById('list'), tot=0; l.innerHTML='';
-  subs.forEach((s,i)=>{ tot+=+s.p; l.innerHTML+=`<div class="card"><b>${s.name} <span style="color:var(--p)">(${s.p}%)</span></b><button class="del" onclick="del(${i})">Delete</button><div class="bar"><div class="fill" style="width:${s.p}%"></div></div><input type="range" min="0" max="100" value="${s.p}" oninput="upd(${i},this.value)"></div>`; });
-  document.getElementById('badge').innerText=(subs.length?Math.round(tot/subs.length):0)+'% Done';
-  localStorage.setItem('s_subs',JSON.stringify(subs));
+const DB=[
+  ["Physics 1st Paper",[["Ch 1: Physical World & Measurement",["Error & Vernier Scale","Dimensions & Units"]],["Ch 2: Vector",["Vector Addition & Resolution","Dot & Cross Product","River-Boat & Rain Math","Curl, Gradient & Divergence"]],["Ch 3: Dynamics",["Equations of Motion","Projectile Motion","Circular Motion"]],["Ch 4: Newtonian Mechanics",["Momentum & Collision","Friction & Pulley","Banking of Roads","Moment of Inertia & Torque"]],["Ch 5: Work, Energy & Power",["Work-Energy Theorem","Conservation of Energy","Power & Efficiency","Spring Potential Energy"]],["Ch 6: Gravitation & Gravity",["Variation of g","Gravitational Potential","Escape Velocity","Geostationary Satellite"]],["Ch 7: Structural Properties of Matter",["Hookes Law & Modulus","Surface Tension & Capillarity","Viscosity & Stokes Law"]],["Ch 8: Periodic Motion",["SHM Equations","Simple Pendulum","Spring-Mass System"]],["Ch 9: Waves",["Stationary Waves","Beats & Sound Intensity","Doppler Effect"]],["Ch 10: Ideal Gas & Kinetic Theory",["Gas Laws & PV=nRT","RMS Velocity & KE","Dew Point & Humidity"]]]],
+  ["Physics 2nd Paper",[["Ch 1: Thermodynamics",["Thermometric Properties","First Law & Processes","Carnot Engine & Efficiency","Entropy & Second Law"]],["Ch 2: Static Electricity",["Coulombs Law & Field","Electric Potential & Dipole","Gauss Law","Capacitors & Energy"]],["Ch 3: Current Electricity",["Ohms Law & Drift Velocity","Kirchhoffs & Wheatstone Bridge","Potentiometer & Meter Bridge","Joule Heating & Power"]],["Ch 4: Magnetic Effects of Current",["Biot-Savart & Amperes Law","Lorentz Force","Earth Magnetism & Dip"]],["Ch 5: Electromagnetic Induction & AC",["Faradays & Lenzs Law","Self & Mutual Inductance","AC Generator & Transformer"]],["Ch 6: Geometrical Optics",["Total Internal Reflection","Prism & Deviation","Lens Makers Formula","Microscope & Telescope"]],["Ch 7: Physical Optics",["Huygens Principle","Youngs Double Slit","Diffraction & Polarization"]],["Ch 8: Modern Physics",["Relativity (Time/Mass)","Photoelectric Effect","Compton & De Broglie Wave"]],["Ch 9: Atomic Model & Nuclear Physics",["Bohr Model & Spectrum","Radioactivity & Half-Life","Binding Energy & Fission"]],["Ch 10: Semiconductor & Electronics",["Diode & Rectifier","Transistor & Amplifier","Number Systems & Logic Gates"]],["Ch 11: Astronomy",["Stars & Black Hole","Hubbles Law & Big Bang"]]]],
+  ["Chemistry 1st Paper",[["Ch 1: Safe Use of Laboratory",["Lab Safety & Glassware","Standard Solutions","Hazard Symbols"]],["Ch 2: Qualitative Chemistry",["Bohr Model & Quantum Numbers","Aufbau, Hund & Pauli","Hydrogen Spectrum","Solubility Product (Ksp)","Common Ion Effect & Salt Test"]],["Ch 3: Periodic Properties & Bonding",["Periodic Trends (IE, EA, EN)","Hybridization & VSEPR","Fajans Rule","Hydrogen Bonding"]],["Ch 4: Chemical Changes",["Reaction Rate & Activation Energy","Le Chateliers Principle","Kp & Kc Math","Ostwald Law & Ionic Product","pH & Buffer Solutions","Hesss Law & Thermochemistry"]],["Ch 5: Vocational Chemistry",["Food Preservation & Vinegar","Suspension & Coagulation"]]]],
+  ["Chemistry 2nd Paper",[["Ch 1: Environmental Chemistry",["Gas Laws & Daltons Law","Kinetic Gas & Van der Waals","Acid-Base Theories","DO, BOD, COD & Hardness"]],["Ch 2: Organic Chemistry",["IUPAC Naming & Isomerism","Aromaticity & Huckel Rule","SN1, SN2 & Naming Reactions","Alkane, Alkene & Alkyne","Benzene & Toluene","Alcohol, Phenol & Ether","Aldehyde & Ketone","Carboxylic Acid & Amine"]],["Ch 3: Quantitative Chemistry",["Molarity, Molality & PPM","Titration & Indicators","Redox Balancing","Iodometry & Iodimetry","Beer-Lambert Law"]],["Ch 4: Electrochemistry",["Conductance & Electrolytes","Faradays Electrolysis Laws","Electrochemical Cell & EMF","Nernst Eq & Storage Battery"]],["Ch 5: Economic Chemistry",["Urea, Glass & Cement","Pulp, Paper & Nano Tech"]]]],
+  ["Biology 1st Paper",[["Ch 1: Cell & Structure",["Fluid Mosaic Model","Mitochondria & Chloroplast","Nucleus & Chromosome","DNA, RNA & Genetic Code","Replication, Transcription & Translation"]],["Ch 2: Cell Division",["Cell Cycle & Amitosis","Mitosis Stages","Meiosis & Crossing Over"]],["Ch 3: Cell Chemistry",["Carbohydrates","Amino Acids & Proteins","Lipids & Enzymes"]],["Ch 4: Microorganisms",["T2 Virus Structure","Bacteria Reproduction","Plasmodium Life Cycle"]],["Ch 5: Algae & Fungi",["Ulothrix & Agaricus","Lichens & Fungal Diseases"]],["Ch 6: Bryophyta & Pteridophyta",["Riccia & Pteris"]],["Ch 7: Gymnosperms & Angiosperms",["Cycas Features","Poaceae & Malvaceae","Aestivation & Placentation"]],["Ch 8: Tissue & System",["Meristematic Tissue","Stomata & Vascular Bundle","Root & Stem Anatomy"]],["Ch 9: Plant Physiology",["Mineral Absorption","Transpiration","Photosynthesis (C3, C4)","Respiration (Glycolysis, Krebs)"]],["Ch 10: Plant Reproduction",["Flower & Gametophyte","Double Fertilization","Parthenogenesis"]],["Ch 11: Biotechnology",["Tissue Culture","Recombinant DNA","Insulin & Interferon","Genome Sequencing"]],["Ch 12: Environment & Conservation",["Ecological Succession","In-situ & Ex-situ Conservation"]]]],
+  ["Biology 2nd Paper",[["Ch 1: Animal Diversity",["Basis of Classification","Non-Chordata Phyla","Chordata & Vertebrata"]],["Ch 2: Animal Identity",["Hydra: Cnidoblast & Reproduction","Grasshopper: Mouthparts & Eye","Rohu Fish: Heart, Gill & Air Bladder"]],["Ch 3: Digestion & Absorption",["Digestive Glands & Enzymes","Carb, Protein & Lipid Digestion","Obesity & BMI"]],["Ch 4: Blood & Circulation",["Blood & Clotting","Heart & Cardiac Cycle","Pacemaker & Heart Diseases"]],["Ch 5: Breathing & Respiration",["Alveoli & Breathing","Gas Transport","Sinusitis & Otitis"]],["Ch 6: Waste & Excretion",["Nephron & Urine Formation","Osmoregulation & Dialysis"]],["Ch 7: Locomotion & Support",["Axial & Appendicular Skeleton","Muscle & Lever System","Bone Fracture"]],["Ch 8: Coordination & Control",["Brain & Cranial Nerves","Eye & Ear Structure","Endocrine Glands"]],["Ch 9: Human Reproduction",["Reproductive System","Gametogenesis & Menstrual Cycle","Fertilization & Placenta","IVF & Contraception"]],["Ch 10: Immunity",["Lines of Defense","Antibodies & Vaccines"]],["Ch 11: Genetics & Evolution",["Mendels Laws & Exceptions","Sex-Linked Inheritance","Blood Group & Rh Factor","Evolution Theories"]],["Ch 12: Animal Behavior",["Innate & Learned Behavior","Honeybee Social Life"]]]],
+  ["Higher Math 1st Paper",[["Ch 1: Matrix & Determinants",["Matrix Algebra","Determinant Properties","Inverse Matrix","Cramers Rule"]],["Ch 2: Vectors",["Vector Geometry","Dot & Cross Product"]],["Ch 3: Straight Lines",["Coordinates & Area","Locus Equations","Forms of Straight Lines","Angle & Perpendicular Distance"]],["Ch 4: Circles",["Equations of Circle","Tangent & Normal","Intersection of Circles"]],["Ch 5: Permutations & Combinations",["Permutations","Combinations"]],["Ch 6: Trigonometric Ratios",["Radian & Arc Length","Trig Graphs"]],["Ch 7: Associated Angles",["Compound & Multiple Angles","Transformation Formulas","Sine & Cosine Law"]],["Ch 8: Functions",["Domain & Range","Inverse & Composite Functions"]],["Ch 9: Differentiation",["Limits & Continuity","First Principle","Chain, Product & Quotient Rules","Successive Differentiation","Tangents & Maxima-Minima"]],["Ch 10: Integration",["Standard & Substitution","Integration by Parts","Definite Integrals & Area"]]]],
+  ["Higher Math 2nd Paper",[["Ch 1: Real Numbers",["Inequalities & Absolute Value"]],["Ch 2: Linear Programming",["LPP Formulation & Graph"]],["Ch 3: Complex Numbers",["Modulus, Argument & Polar","Roots of Unity","Complex Locus"]],["Ch 4: Polynomials",["Remainder & Factor Theorem","Roots & Coefficients","Discriminant"]],["Ch 5: Binomial Expansion",["General & Middle Term","Any Index Expansion"]],["Ch 6: Conics",["Parabola","Ellipse","Hyperbola"]],["Ch 7: Inverse Trig Functions",["Principal Values & Identities","Trig Equations"]],["Ch 8: Statics",["Resultant & Lamis Theorem","Parallel Forces & Couple","Center of Gravity"]],["Ch 9: Motion in a Plane",["Relative Velocity","Projectiles"]],["Ch 10: Dispersion & Probability",["Variance & SD","Probability Laws","Conditional & Bayes Theorem"]]]],
+  ["ICT",[["Ch 1: World & Bangladesh",["VR, AI & Robotics","Cryosurgery & Biometrics","Genetic Eng & Nano Tech"]],["Ch 2: Communication & Networking",["Transmission Mode & Fiber Optic","Wireless & Mobile Gen","Topologies & Cloud"]],["Ch 3: Number System & Digital Device",["Number Conversion & 2s Comp","Boolean & De Morgan","Logic & Universal Gates","Encoder, Decoder & Adder"]],["Ch 4: Web Design & HTML",["Website & IP/Domain","HTML Tags, List, Table & Link"]],["Ch 5: C Programming",["Algorithm & Flowchart","Data Types & Operators","if-else & switch","Loops & Arrays"]],["Ch 6: Database (DBMS)",["DBMS & Keys","SQL Queries & Relations"]]]],
+  ["Bangla",[["বাংলা ১ম পত্র: গদ্য",["অপরিচিতা ও বিলাসী","আমার পথ ও মানব-কল্যাণ","মাসি-পিসি ও বায়ান্নর দিনগুলো","রেইনকোট ও নেকলেস"]],["বাংলা ১ম পত্র: পদ্য",["সোনার তরী ও বিদ্রোহী","প্রতিদান ও তাহারেই পড়ে মনে","আঠারো বছর বয়স ও ফেব্রুয়ারি ১৯৬৯","আমি কিংবদন্তির কথা বলছি"]],["বাংলা ১ম পত্র: সহপাঠ",["উপন্যাস: লালসালু","নাটক: সিরাজউদ্দৌলা"]],["বাংলা ২য় পত্র: ব্যাকরণ",["উচ্চারণ ও বানানের নিয়ম","শব্দশ্রেণি, উপসর্গ ও প্রত্যয়","সমাস, বাক্যতত্ত্ব ও শুদ্ধপ্রয়োগ"]],["বাংলা ২য় পত্র: নির্মিতি",["পারিভাষিক শব্দ ও অনুবাদ","দিনলিপি, প্রতিবেদন ও আবেদনপত্র","সারাংশ, ভাব-সম্প্রসারণ ও প্রবন্ধ"]]]],
+  ["English",[["English 1st Paper: Reading",["Seen Passage (MCQ & Q/A)","Flow Chart & Summary","Cloze Test & Rearrange"]],["English 1st Paper: Writing",["Paragraph & Story","Informal Letter & Graph"]],["English 2nd Paper: Grammar",["Prepositions & Phrases","Completing Sentences & Right Form of Verbs","Narration, Modifiers & Connectors","Synonym/Antonym & Punctuation"]],["English 2nd Paper: Composition",["Formal Letter & Report","Paragraph & Composition"]]]]
+];
+const buildSyl=()=>DB.map(s=>({name:s[0],hrs:0,chaps:s[1].map(c=>({name:c[0],tops:c[1].map(t=>({t,d:false}))}))}));
+let subs=JSON.parse(localStorage.getItem('y_hsc_v4'))||buildSyl();
+let title=localStorage.getItem('y_title')||"📚 Yasi's HSC Pro";
+let key=localStorage.getItem('y_key')||'';
+let dark=localStorage.getItem('y_dark')==='true';
+let curS=0,curC=0;
+
+function startApp(){document.getElementById('w-scr').style.display='none';document.getElementById('m-app').style.display='block';}
+function togDark(){dark=!dark;document.body.classList.toggle('dark',dark);document.getElementById('d-btn').innerText=dark?'☀️ Light':'🌙 Dark';localStorage.setItem('y_dark',dark);}
+function getChapP(c){return c.tops.length?Math.round((c.tops.filter(x=>x.d).length/c.tops.length)*100):0;}
+function getSubP(s){if(!s.chaps.length)return 0;let t=0;s.chaps.forEach(c=>t+=getChapP(c));return Math.round(t/s.chaps.length);}
+function save(){localStorage.setItem('y_hsc_v4',JSON.stringify(subs));}
+
+function init(){
+  if(dark){document.body.classList.add('dark');document.getElementById('d-btn').innerText='☀️ Light';}
+  document.getElementById('a-title').innerText=title;
+  document.getElementById('s-name').value=title;
+  document.getElementById('s-key').value=key;
+  renderSubs();
 }
-function addSub(){ let v=document.getElementById('nsub'); if(v.value.trim()){ subs.push({name:v.value.trim(),p:0}); v.value=''; render(); } }
-function upd(i,v){ subs[i].p=v; render(); }
-function del(i){ if(confirm('Delete?')){ subs.splice(i,1); render(); } }
-function saveSet(){ title=document.getElementById('stitle').value||'My AI Study'; key=document.getElementById('sapi').value.trim(); localStorage.setItem('s_title',title); localStorage.setItem('g_key',key); document.getElementById('title').innerText=title; alert('Saved!'); }
-function sw(t,b){ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act')); document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('act')); document.getElementById('t-'+t).classList.add('act'); b.classList.add('act'); }
-async function gemini(txt){
-  if(!key){ alert('Save your AIzaSy... API Key in Settings first!'); return null; }
-  let url = 'https://googleapis.com' + encodeURIComponent(key);
-  let r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:txt}]}]}) });
-  let d = await r.json();
-  if(d.error) throw new Error(d.error.message);
+
+function renderSubs(){
+  let l=document.getElementById('sub-list'),tp=0,th=0;l.innerHTML='';
+  subs.forEach((s,i)=>{
+    let p=getSubP(s);tp+=p;th+=Number(s.hrs||0);
+    l.innerHTML+=`<div class="card" onclick="openSub(${i})"><div class="row"><div><b>${s.name}</b><br><span style="font-size:.8rem;color:var(--sub)">${s.chaps.length} Chapters • Today: ${s.hrs} hrs</span></div><span style="font-weight:700;color:var(--p)">${p}% →</span></div><div class="bar"><div class="fill" style="width:${p}%"></div></div></div>`;
+  });
+  document.getElementById('ov-p').innerText=Math.round(tp/subs.length)+'%';
+  document.getElementById('ov-h').innerText=th+' hrs';
+  save();
+}
+
+function openSub(i){curS=i;document.getElementById('v-subs').style.display='none';document.getElementById('v-chaps').style.display='block';document.getElementById('c-sub-name').innerText=subs[i].name;document.getElementById('c-hrs').value=subs[i].hrs;renderChaps();}
+function goSubs(){document.getElementById('v-chaps').style.display='none';document.getElementById('v-subs').style.display='block';renderSubs();}
+function updHrs(v){subs[curS].hrs=v||0;save();}
+
+function renderChaps(){
+  let l=document.getElementById('chap-list');l.innerHTML='';
+  subs[curS].chaps.forEach((c,i)=>{
+    let p=getChapP(c),dn=c.tops.filter(x=>x.d).length;
+    l.innerHTML+=`<div class="card" onclick="openChap(${i})"><div class="row"><div><b>${c.name}</b><br><span style="font-size:.8rem;color:var(--sub)">${dn}/${c.tops.length} Topics Done</span></div><span style="font-weight:700;color:var(--p)">${p}% →</span></div><div class="bar"><div class="fill" style="width:${p}%"></div></div></div>`;
+  });
+}
+
+function addChap(){let v=document.getElementById('new-chap');if(v.value.trim()){subs[curS].chaps.push({name:v.value.trim(),tops:[]});v.value='';save();renderChaps();}}
+function openChap(i){curC=i;document.getElementById('v-chaps').style.display='none';document.getElementById('v-tops').style.display='block';document.getElementById('t-chap-name').innerText=subs[curS].chaps[i].name;renderTops();}
+function goChaps(){document.getElementById('v-tops').style.display='none';document.getElementById('v-chaps').style.display='block';renderChaps();}
+
+function renderTops(){
+  let c=subs[curS].chaps[curC],p=getChapP(c),l=document.getElementById('top-list');
+  document.getElementById('t-chap-p').innerText=p+'%';
+  document.getElementById('t-chap-bar').style.width=p+'%';
+  l.innerHTML='';
+  c.tops.forEach((x,i)=>{
+    l.innerHTML+=`<div class="titem ${x.d?'done':''}" onclick="togTop(${i})"><input type="checkbox" ${x.d?'checked':''}><span>${x.t}</span><span style="margin-left:auto;color:#ef4444;padding:0 6px" onclick="event.stopPropagation();delTop(${i})">✕</span></div>`;
+  });
+}
+
+function togTop(i){subs[curS].chaps[curC].tops[i].d=!subs[curS].chaps[curC].tops[i].d;save();renderTops();}
+function addTop(){let v=document.getElementById('new-top');if(v.value.trim()){subs[curS].chaps[curC].tops.push({t:v.value.trim(),d:false});v.value='';save();renderTops();}}
+function delTop(i){subs[curS].chaps[curC].tops.splice(i,1);save();renderTops();}
+
+function saveSet(){title=document.getElementById('s-name').value||"📚 Yasi's HSC Pro";key=document.getElementById('s-key').value.trim();localStorage.setItem('y_title',title);localStorage.setItem('y_key',key);document.getElementById('a-title').innerText=title;alert('Settings Saved!');}
+function resetSyl(){if(confirm('Reset all chapters & topics?')){localStorage.removeItem('y_hsc_v4');location.reload();}}
+function swTab(t,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('act'));document.getElementById('t-'+t).classList.add('act');b.classList.add('act');if(t==='home')goSubs();}
+
+async function callAI(pr){
+  if(!key){alert('Save your AIzaSy... API Key in Settings first!');return null;}
+  let url=['https:/','https://googleapis.com','v1beta','models','gemini-2.5-flash:generateContent?key='+encodeURIComponent(key)].join('/');
+  let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:pr}]}]})});
+  let d=await r.json();
+  if(d.error)throw new Error(d.error.message);
   return d.candidates[0].content.parts[0].text;
 }
-async function ask(){
-  let q=document.getElementById('aprompt').value, b=document.getElementById('ares'); b.style.display='block'; b.innerText='Thinking...';
-  let sum=subs.map(s=>`${s.name}: ${s.p}%`).join(', ');
-  try{ let ans=await gemini(`Study progress: [${sum}]. User: "${q||'Give study advice'}". Reply concisely in user's language (Bangla/Banglish/English).`); if(ans) b.innerText=ans; }catch(e){ b.innerText='Error: '+e.message; }
+
+async function askAI(){
+  let q=document.getElementById('ai-q').value,o=document.getElementById('ai-out');o.style.display='block';o.innerText='Analyzing your HSC progress...';
+  let sum=subs.map(s=>`${s.name}: ${getSubP(s)}% (${s.hrs}h)`).join(', ');
+  try{let res=await callAI(`You are Yasi's HSC study mentor. Progress: [${sum}]. User: "${q||'Analyze my study and suggest today plan'}". Reply concisely in Bengali/Banglish.`);if(res)o.innerText=res;}catch(e){o.innerText='Error: '+e.message;}
 }
-async function updApp(){
-  let req=document.getElementById('dprompt').value; if(!req.trim()) return alert('Write request!');
-  document.getElementById('dout').style.display='block'; let box=document.getElementById('ucode'); box.value='Generating...';
-  try{ let c=await gemini(`Modify this single-file HTML app: "${req}". Keep localStorage & Gemini API intact. Return ONLY raw HTML starting with <!DOCTYPE html>.\n\n${document.documentElement.outerHTML}`); if(c) box.value=c.replace(/^```html\n?/i,'').replace(/\n?```$/i,''); }catch(e){ box.value='Error: '+e.message; }
+
+async function genUpd(){
+  let rq=document.getElementById('dev-q').value;if(!rq.trim())return alert('Write what to change!');
+  document.getElementById('dev-box').style.display='block';let b=document.getElementById('n-code');b.value='Generating...';
+  try{let c=await callAI(`Modify this single-file HTML app: "${rq}". Keep localStorage & Gemini API intact. Return ONLY raw HTML starting with <!DOCTYPE html>.\n\n${document.documentElement.outerHTML}`);if(c)b.value=c.replace(/^```html\n?/i,'').replace(/\n?```$/i,'');}catch(e){b.value='Error: '+e.message;}
 }
-function cpyCode(){ let b=document.getElementById('ucode'); b.select(); document.execCommand('copy'); alert('Copied! Paste in GitHub index.html'); }
+
+function cpyCode(){let b=document.getElementById('n-code');b.select();document.execCommand('copy');alert('Copied! Paste in GitHub index.html');}
 init();
 </script>
 </body>

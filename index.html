@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4f46e5">
 <title>My AI Study</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"My AI Study","short_name":"AI Study","start_url":".","display":"standalone","background_color":"#f8fafc","theme_color":"#4f46e5"}'>
 <style>
 :root { --p: #4f46e5; --bg: #f8fafc; --c: #fff; --t: #1e293b; }
 body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--t); margin: 0; padding: 16px 16px 80px; }
@@ -35,7 +37,7 @@ input[type=text], input[type=password], textarea { width: 100%; padding: 10px; b
   <div class="card"><h3 style="margin-top:0">AI Tutor</h3><textarea id="aprompt" rows="3" placeholder="Ask AI about your study progress..."></textarea><button onclick="ask()">Ask AI</button><div id="ares" class="ai" style="display:none"></div></div>
 </div>
 <div id="t-set" class="tab">
-  <div class="card"><h3 style="margin-top:0">Settings</h3><input type="text" id="stitle" placeholder="App Name"><input type="password" id="sapi" placeholder="Paste Google Gemini API Key"><button onclick="saveSet()">Save Settings</button></div>
+  <div class="card"><h3 style="margin-top:0">Settings</h3><input type="text" id="stitle" placeholder="App Name"><input type="password" id="sapi" placeholder="Paste AIzaSy... API Key"><button onclick="saveSet()">Save Settings</button></div>
   <div class="card"><h3 style="margin-top:0;color:var(--p)">AI App Updater</h3><textarea id="dprompt" rows="3" placeholder="Describe new feature (e.g. Add dark mode)..."></textarea><button onclick="updApp()">Generate Code</button><div id="dout" style="display:none;margin-top:10px"><textarea id="ucode" rows="5" readonly></textarea><button class="sec" onclick="cpyCode()">Copy Code</button></div></div>
 </div>
 <div class="nav">
@@ -60,11 +62,12 @@ function del(i){ if(confirm('Delete?')){ subs.splice(i,1); render(); } }
 function saveSet(){ title=document.getElementById('stitle').value||'My AI Study'; key=document.getElementById('sapi').value.trim(); localStorage.setItem('s_title',title); localStorage.setItem('g_key',key); document.getElementById('title').innerText=title; alert('Saved!'); }
 function sw(t,b){ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act')); document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('act')); document.getElementById('t-'+t).classList.add('act'); b.classList.add('act'); }
 async function gemini(txt){
-  if(!key){ alert('Save API Key in Settings first!'); return null; }
-  let endpoint = ['https:/', 'https://googleapis.com', 'v1beta', 'interactions'].join('/');
-  let r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({model:'gemini-4-hydrogen',input:txt})});
-  let d=await r.json(); if(d.error) throw new Error(d.error.message);
-  return d.outputs?.[0]?.text || d.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(d);
+  if(!key){ alert('Save your AIzaSy... API Key in Settings first!'); return null; }
+  let url = 'https://googleapis.com' + encodeURIComponent(key);
+  let r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:txt}]}]}) });
+  let d = await r.json();
+  if(d.error) throw new Error(d.error.message);
+  return d.candidates[0].content.parts[0].text;
 }
 async function ask(){
   let q=document.getElementById('aprompt').value, b=document.getElementById('ares'); b.style.display='block'; b.innerText='Thinking...';

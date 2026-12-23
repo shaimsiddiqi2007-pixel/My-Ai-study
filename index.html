@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>My AI Study Tracker</title>
+    <link rel="manifest" id="manifest-placeholder">
+    <style>
+        :root { --primary: #4f46e5; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; padding-bottom: 80px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header h1 { font-size: 1.4rem; margin: 0; color: var(--primary); }
+        .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .progress-bar { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; }
+        .progress-fill { background: var(--primary); height: 100%; transition: width 0.3s; }
+        input[type="range"] { width: 100%; accent-color: var(--primary); }
+        button { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
+        button.secondary { background: #e2e8f0; color: var(--text); }
+        input[type="text"], input[type="password"], textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin-top: 6px; font-family: inherit; }
+        .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; border-top: 1px solid #e2e8f0; padding: 8px 0; }
+        .nav button { background: none; color: #64748b; margin: 0; border-radius: 0; font-size: 0.85rem; }
+        .nav button.active { color: var(--primary); font-weight: bold; }
+        .tab { display: none; }
+        .tab.active { display: block; }
+        .ai-box { background: #eef2ff; padding: 12px; border-radius: 8px; margin-top: 12px; white-space: pre-wrap; font-size: 0.95rem; line-height: 1.5; }
+        .del-btn { background: #ef4444; width: auto; padding: 4px 10px; font-size: 0.8rem; float: right; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 id="app-title">My AI Study</h1>
+        <span id="overall-badge" style="background:#eef2ff; color:var(--primary); padding:4px 10px; border-radius:20px; font-weight:bold; font-size:0.9rem;">0% Done</span>
+    </div>
+
+    <div id="tab-home" class="tab active">
+        <div class="card">
+            <h3 style="margin-top:0;">Add New Subject</h3>
+            <input type="text" id="new-sub" placeholder="Subject name (e.g. Physics 1st Paper)">
+            <button onclick="addSubject()">Add Subject</button>
+        </div>
+        <div id="subjects-list"></div>
+    </div>
+
+    <div id="tab-ai" class="tab">
+        <div class="card">
+            <h3 style="margin-top:0;">Personal AI Tutor</h3>
+            <p style="font-size:0.85rem; color:#64748b;">AI will analyze your study progress and give you advice.</p>
+            <textarea id="ai-prompt" rows="3" placeholder="Ask AI (e.g. Make a study routine based on my progress)..."></textarea>
+            <button onclick="askAI()">Ask AI</button>
+            <div id="ai-response" class="ai-box" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="tab-settings" class="tab">
+        <div class="card">
+            <h3 style="margin-top:0;">App Settings</h3>
+            <label style="font-size:0.85rem; font-weight:bold;">App Name:</label>
+            <input type="text" id="set-title" placeholder="App Name">
+            
+            <label style="font-size:0.85rem; font-weight:bold; display:block; margin-top:12px;">Google Gemini API Key:</label>
+            <input type="password" id="set-api" placeholder="Paste your API Key here">
+            <button onclick="saveSettings()">Save Settings</button>
+        </div>
+
+        <div class="card" style="border: 1px solid #c7d2fe;">
+            <h3 style="margin-top:0; color:var(--primary);">AI App Updater (Developer Mode)</h3>
+            <p style="font-size:0.85rem; color:#64748b;">Describe any new feature or design change you want. AI will generate the updated code.</p>
+            <textarea id="dev-prompt" rows="3" placeholder="e.g. Add a dark mode toggle or an exam countdown timer..."></textarea>
+            <button onclick="generateAppUpdate()">Generate New Code</button>
+            
+            <div id="dev-output-area" style="display:none; margin-top:12px;">
+                <textarea id="updated-code-box" rows="6" readonly></textarea>
+                <button class="secondary" onclick="copyUpdatedCode()">Copy Updated Code</button>
+                <p style="font-size:0.8rem; color:#64748b; margin-top:6px;">Paste this code into your GitHub <b>index.html</b> file to update the app.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <button class="active" onclick="switchTab('home', this)">Progress</button>
+        <button onclick="switchTab('ai', this)">AI Tutor</button>
+        <button onclick="switchTab('settings', this)">Settings & Update</button>
+    </div>
+
+    <script>
+        const manifest = {
+            name: "My AI Study Tracker",
+            short_name: "AI Study",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#f8fafc",
+            theme_color: "#4f46e5"
+        };
+        document.getElementById('manifest-placeholder').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+
+        let subjects = JSON.parse(localStorage.getItem('study_subjects')) || [
+            { name: 'Physics 1st Paper', progress: 40 },
+            { name: 'Biology 2nd Paper', progress: 65 },
+            { name: 'ICT', progress: 80 }
+        ];
+        let appTitle = localStorage.getItem('study_title') || 'My AI Study';
+        let apiKey = localStorage.getItem('gemini_api_key') || '';
+
+        function init() {
+            document.getElementById('app-title').innerText = appTitle;
+            document.getElementById('set-title').value = appTitle;
+            document.getElementById('set-api').value = apiKey;
+            renderSubjects();
+        }
+
+        function renderSubjects() {
+            const list = document.getElementById('subjects-list');
+            list.innerHTML = '';
+            let total = 0;
+
+            subjects.forEach((sub, index) => {
+                total += parseInt(sub.progress);
+                list.innerHTML += `
+                    <div class="card">
+                        <div style="font-weight:bold; margin-bottom:4px;">
+                            ${sub.name} <span style="color:var(--primary);">(${sub.progress}%)</span>
+                            <button class="del-btn" onclick="deleteSubject(${index})">Delete</button>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:${sub.progress}%"></div></div>
+                        <input type="range" min="0" max="100" value="${sub.progress}" oninput="updateProgress(${index}, this.value)">
+                    </div>
+                `;
+            });
+
+            const avg = subjects.length ? Math.round(total / subjects.length) : 0;
+            document.getElementById('overall-badge').innerText = `${avg}% Done`;
+            localStorage.setItem('study_subjects', JSON.stringify(subjects));
+        }
+
+        function addSubject() {
+            const input = document.getElementById('new-sub');
+            if (input.value.trim()) {
+                subjects.push({ name: input.value.trim(), progress: 0 });
+                input.value = '';
+                renderSubjects();
+            }
+        }
+
+        function updateProgress(index, val) {
+            subjects[index].progress = val;
+            renderSubjects();
+        }
+
+        function deleteSubject(index) {
+            if(confirm('Delete this subject?')) {
+                subjects.splice(index, 1);
+                renderSubjects();
+            }
+        }
+
+        function saveSettings() {
+            appTitle = document.getElementById('set-title').value || 'My AI Study';
+            apiKey = document.getElementById('set-api').value.trim();
+            localStorage.setItem('study_title', appTitle);
+            localStorage.setItem('gemini_api_key', apiKey);
+            document.getElementById('app-title').innerText = appTitle;
+            alert('Settings saved!');
+        }
+
+        function switchTab(tabName, btn) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        async function callGemini(promptText) {
+            if (!apiKey) {
+                alert('Please paste and save your Gemini API Key in Settings first.');
+                return null;
+            }
+            const host = 'generativelanguage.' + 'googleapis.com';
+            const url = `https://${host}/v1beta/interactions`;
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-goog-api-key': apiKey
+                },
+                body: JSON.stringify({
+                    model: 'gemini-4-hydrogen',
+                    input: promptText
+                })
+            });
+            const data = await response.json();
+            if (data.error) throw new Error(data.error.message);
+            if (data.outputs && data.outputs[0] && data.outputs[0].text) return data.outputs[0].text;
